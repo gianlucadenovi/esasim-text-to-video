@@ -6,7 +6,7 @@
     "name": "1 · One prompt, several videos",
     "description": "Wan 2.1 (1.3B) turns one prompt into 4 videos of 5 seconds (seeds 1 to 4), each streamed live and played whole as it is made; keep or remove them, then save the kept ones.",
     "published_version": 5,
-    "updated": "2026-11-26 07:32:56",
+    "updated": "2026-11-26 07:35:21",
     "graph": {
         "nodes": [
             {
@@ -15,7 +15,7 @@
                 "x": 0,
                 "y": 97,
                 "params": {
-                    "prompt": "A red fox trots through fresh snow in a birch forest at dawn, its breath steaming in the cold air, soft golden light through the trees, the camera following low beside it, cinematic, photorealistic",
+                    "prompt": "make Hoppeneimer say \"Physical AI\" in his famous black and white video about the nuclear bomb.",
                     "count": 1,
                     "seconds": 0,
                     "model": "Wan 2.2 TI2V · 5B · 720p (default, GPU 24 GB)",
