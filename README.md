@@ -135,8 +135,8 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Workspace blocks it uses
 
-- [Video Studio](blocks/ws-video-studio) · version 1
-- [Your videos · watch, keep, delete](blocks/ws-your-videos-watch-keep-delete) · version 1
+- [Video Studio](blocks/ws-video-studio) · version 2
+- [Your videos · watch, keep, delete](blocks/ws-your-videos-watch-keep-delete) · version 2
 
 ### Assets
 

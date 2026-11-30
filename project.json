@@ -39,12 +39,12 @@
     "blocks": [
         {
             "id": "ws-video-studio",
-            "version": 1,
+            "version": 2,
             "name": "Video Studio"
         },
         {
             "id": "ws-your-videos-watch-keep-delete",
-            "version": 1,
+            "version": 2,
             "name": "Your videos · watch, keep, delete"
         }
     ]
