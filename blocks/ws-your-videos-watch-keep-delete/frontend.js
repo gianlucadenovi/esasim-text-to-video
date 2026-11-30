@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Your videos · watch, keep, delete (ws-your-videos-watch-keep-delete) · version 2 · view, JavaScript: function render(ctx)
+// Your videos · watch, keep, delete (ws-your-videos-watch-keep-delete) · version 3 · view, JavaScript: function render(ctx)
 // Every video made while the page is open, newest first: each arrives whole as soon as it is made and stays across runs; play under the pointer, watch large, download, details, trash with Undo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -39,7 +39,7 @@ function render(ctx) {
     + '.vg-hb{border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:5px 12px;font:600 12px ' + FONT + ';cursor:pointer;display:inline-flex;gap:5px;align-items:center;text-shadow:0 1px 6px rgba(35,25,90,.3)}'
     + '.vg-hb:hover{background:rgba(255,255,255,.38)}.vg-hb:disabled{opacity:.45;cursor:default}'
     + '.vg-grid{flex:1;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(' + ({ small: 190, medium: 260, large: 360 }[p.size] || 260) + 'px,1fr));gap:12px;align-content:start;align-items:start}'
-    + '.vg-c{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #e4e1f3;box-shadow:0 2px 8px rgba(20,60,70,.07);outline:none;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}'
+    + '.vg-c{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #e4e1f3;box-shadow:0 6px 20px rgba(40,30,110,.14),0 1px 3px rgba(40,30,110,.1);outline:none;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}'
     + '.vg-c:hover,.vg-c:focus-visible{box-shadow:0 8px 24px rgba(70,60,170,.18);transform:translateY(-1px)}'
     + '.vg-m{position:relative;aspect-ratio:16/9;background:#0e1d20;cursor:pointer;overflow:hidden}'
     + '.vg-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}'
@@ -75,7 +75,7 @@ function render(ctx) {
     // dark mode
     + '.vg.dk{background:var(--bg,var(--panel,#15161c));color:var(--ink,#e7e5ef)}'
     + '.vg.dk .vg-head{background:radial-gradient(40% 180% at 62% 30%,rgba(150,110,170,.6) 0%,rgba(150,110,170,0) 70%),linear-gradient(90deg,#1f3274 0%,#3e3a7a 25%,#6a4a72 55%,#523c70 78%,#3c3966 100%)}'
-    + '.vg.dk .vg-c{background:var(--panel,#1d1e26);border-color:var(--line,#2e2f3a);box-shadow:none}.vg.dk .vg-p{color:var(--ink,#e7e5ef)}'
+    + '.vg.dk .vg-c{background:var(--panel,#1d1e26);border-color:rgba(170,160,255,.24);box-shadow:0 0 0 1px rgba(170,160,255,.08),0 0 26px rgba(150,130,255,.2),0 10px 30px rgba(0,0,0,.45)}.vg.dk .vg-p{color:var(--ink,#e7e5ef)}'
     + '.vg.dk .vg-meta,.vg.dk .vg-empty,.vg.dk .vg-det dt{color:var(--ink-3,#8d8a9e)}.vg.dk .vg-det{color:var(--ink-2,#b9b6c8);border-top-color:var(--line,#2e2f3a)}'
     + '.vg.dk .vg-ic{color:var(--ink-3,#8d8a9e)}.vg.dk .vg-ic:hover,.vg.dk .vg-ic.on{background:var(--panel-2,#252632);color:#c4b8ff}.vg.dk .vg-ic.del:hover{background:rgba(208,48,79,.2);color:#ff8fa3}'
     + '.vg.dk .vg-undo{background:#5b6cf0}'

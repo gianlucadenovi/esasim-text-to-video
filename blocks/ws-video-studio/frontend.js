@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Video Studio (ws-video-studio) · version 2 · view, JavaScript: function render(ctx)
+// Video Studio (ws-video-studio) · version 3 · view, JavaScript: function render(ctx)
 // Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -106,7 +106,7 @@ function render(ctx) {
     + '.vs-q{font-size:clamp(26px,4.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 0;text-shadow:0 2px 26px rgba(35,25,90,.4)}'
     + '.vs-qs{color:#fff;margin-top:8px;font-size:14px;max-width:620px;' + SHADOW + '}'
     + '.vs-bottom{display:flex;flex-direction:column;gap:12px}'
-    + '.vs-glass{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 10px 40px rgba(20,60,70,.2);backdrop-filter:blur(14px);color:#221d45}'
+    + '.vs-glass{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 16px 46px rgba(40,30,110,.3),0 2px 8px rgba(40,30,110,.14);backdrop-filter:blur(14px);color:#221d45}'
     + '.vs-box{display:flex;align-items:flex-end;gap:10px;padding:10px 10px 10px 16px}'
     + '.vs-box textarea{flex:1;border:0;outline:0;background:transparent;resize:none;font:16px/1.5 ' + FONT + ';color:#1d1940;min-height:52px;max-height:200px;padding:6px 0}'
     + '.vs-box textarea::placeholder{color:#7d78a3}'
@@ -146,7 +146,7 @@ function render(ctx) {
     + '.vs-done{margin:12px 18px 18px;border:0;border-radius:12px;padding:12px;font:700 14px ' + FONT + ';color:#fff;cursor:pointer;background:linear-gradient(135deg,#5b6cf0,#d070b8)}'
     // dark mode: EsaSim's dark tones in the cards, a dusk version of the sky
     + '.vs.dk{background:radial-gradient(38% 26% at 64% 24%,rgba(150,110,170,.7) 0%,rgba(150,110,170,0) 72%),radial-gradient(30% 22% at 98% 36%,#7a5248 0%,rgba(122,82,72,0) 72%),radial-gradient(42% 30% at 4% 70%,#0b0c1f 0%,rgba(11,12,31,0) 75%),radial-gradient(48% 30% at 26% 96%,#0f3a5c 0%,rgba(15,58,92,0) 75%),radial-gradient(46% 34% at 88% 88%,#5a4a70 0%,rgba(90,74,112,0) 75%),linear-gradient(180deg,#1f3274 0%,#3e3a7a 17%,#6a4a72 34%,#523c70 50%,#272456 66%,#1b3256 84%,#3c3966 100%)}'
-    + '.vs.dk .vs-glass,.vs.dk .vs-drawer{background:color-mix(in srgb,var(--panel,#1d1e26) 92%,transparent);border-color:var(--line,#2e2f3a);color:var(--ink,#e7e5ef);box-shadow:0 10px 40px rgba(0,0,0,.35)}'
+    + '.vs.dk .vs-glass,.vs.dk .vs-drawer{background:color-mix(in srgb,var(--panel,#1d1e26) 92%,transparent);border-color:rgba(170,160,255,.28);color:var(--ink,#e7e5ef);box-shadow:0 0 0 1px rgba(170,160,255,.12),0 0 34px rgba(150,130,255,.28),0 14px 44px rgba(0,0,0,.5)}'
     + '.vs.dk .vs-box textarea{color:var(--ink,#e7e5ef)}.vs.dk .vs-box textarea::placeholder,.vs.dk .vs-count,.vs.dk .vs-lab,.vs.dk .vs-hint,.vs.dk .vs-f>span,.vs.dk .vs-seg button small{color:var(--ink-3,#8d8a9e)}'
     + '.vs.dk .vs-chip,.vs.dk .vs-back,.vs.dk .vs-hint-w{background:color-mix(in srgb,var(--panel,#1d1e26) 80%,transparent);border-color:var(--line,#2e2f3a);color:var(--ink,#e7e5ef)}'
     + '.vs.dk .vs-glass .vs-chip{background:var(--panel-2,#252632)}.vs.dk .vs-chip:hover,.vs.dk .vs-back:hover{background:var(--panel-2,#252632)}.vs.dk .vs-chip.on,.vs.dk .vs-glass .vs-chip.on{background:linear-gradient(135deg,#5b6cf0,#d070b8);border-color:transparent;color:#fff}'
@@ -449,7 +449,15 @@ function render(ctx) {
     if (gen || mus || energy > 0) raf = requestAnimationFrame(frame);
   }
   function kick() { if (alive && !raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } }
-  timers.push(setInterval(kick, 400));
+  function oneLogo() {                              // only this logo: hide any other copy drawn in this frame
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('img'), function (im) {
+        if (im === lg || root.contains(im) && !im.classList.contains('vs-logo')) return;
+        if (im.classList.contains('vs-logo') || im.classList.contains('sp-logo') || /esacode-logo/i.test(im.currentSrc || im.src || '') || (lg.src && im.src === lg.src)) im.style.display = 'none';
+      });
+    } catch (e) {}
+  }
+  timers.push(setInterval(function () { kick(); oneLogo(); }, 400));
   window.__videoStudio = { dispose: function () {
     alive = false; timers.forEach(clearInterval); if (raf) cancelAnimationFrame(raf); raf = 0;
     try { if (root && root.parentNode) root.parentNode.removeChild(root); } catch (e) {}
