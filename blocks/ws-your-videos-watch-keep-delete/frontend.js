@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Your videos · watch, keep, delete (ws-your-videos-watch-keep-delete) · version 3 · view, JavaScript: function render(ctx)
+// Your videos · watch, keep, delete (ws-your-videos-watch-keep-delete) · version 4 · view, JavaScript: function render(ctx)
 // Every video made while the page is open, newest first: each arrives whole as soon as it is made and stays across runs; play under the pointer, watch large, download, details, trash with Undo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -120,6 +120,7 @@ function render(ctx) {
       var s = stream[k], d = s.data || {};
       if (s.channel === 'generate') { gen.made = Math.max(gen.made, +d.n || 0); gen.of = Math.max(gen.of, +d.of || 0); }
       else if (s.channel === 'download') gen.dl = d;
+      else if (s.channel === 'step') gen.step = d;
       else if (s.channel === 'clip' && d.file && typeof d.b64 === 'string') {
         var it = item(run, base(d.file));
         gen.of = Math.max(gen.of, +d.of || 0);
@@ -224,7 +225,7 @@ function render(ctx) {
     if (of && cur >= of) return null;
     var c = phEl || (phEl = document.createElement('div')); c.className = 'vg-c';
     var title = gen.dl && !gen.made && gen.dl.of_gb && gen.dl.gb < gen.dl.of_gb ? 'Downloading the model' + ELL : 'Filming video ' + (cur + 1) + (of ? ' of ' + of : '') + ELL;
-    var sub = gen.dl && !gen.made && gen.dl.of_gb && gen.dl.gb < gen.dl.of_gb ? gen.dl.gb + ' of ' + gen.dl.of_gb + ' GB' : (ctx.run.note ? String(ctx.run.note) : 'it appears here as soon as it is made');
+    var sub = gen.dl && !gen.made && gen.dl.of_gb && gen.dl.gb < gen.dl.of_gb ? gen.dl.gb + ' of ' + gen.dl.of_gb + ' GB' : (gen.step ? 'step ' + gen.step.step + ' of ' + gen.step.steps + (gen.step.left ? ', about ' + gen.step.left + ' left' : '') : ctx.run.note ? String(ctx.run.note) : 'it appears here as soon as it is made');
     if (!c.firstChild) c.innerHTML = '<div class="vg-m"><div class="vg-recv vg-make"><div class="sp"></div><b></b><span></span></div></div><div class="vg-b"><div class="vg-p"></div><div class="vg-row"><span class="vg-meta"></span></div></div>';
     c.querySelector('.vg-meta').textContent = 'Run #' + ctx.run.id;
     c.querySelector('b').textContent = title; c.querySelector('.vg-recv span').textContent = sub;

@@ -8,7 +8,7 @@ An [EsaSim](https://esacode.com/) blueprint block: a view that draws in the brow
 
 | | |
 |---|---|
-| Block | `ws-video-studio` · version 4 |
+| Block | `ws-video-studio` · version 5 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 

@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Video Studio (ws-video-studio) · version 4 · view, JavaScript: function render(ctx)
+// Video Studio (ws-video-studio) · version 5 · view, JavaScript: function render(ctx)
 // Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -32,7 +32,8 @@ function render(ctx) {
     { id: opt('HunyuanVideo 1.5', '8.3B', '480p (GPU 14 GB, licence)'), name: 'HunyuanVideo 1.5', size: '8.3B', tag: 'Rich motion', note: 'Tencent Hunyuan Community licence: not for the EU, the UK or South Korea.', hw: 'GPU 14 GB and more', lic: 'Tencent Hunyuan Community', w: 848, h: 480, fps: 24 },
     { id: opt('LTX-2.3', '19B', 'with sound', '768x512 (GPU 80 GB, licence)'), name: 'LTX-2.3', size: '19B', tag: 'With sound', note: 'Makes the sound too. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 768, h: 512, fps: 24, sound: true },
     { id: opt('Wan 2.2 T2V', 'A14B', '720p (GPU 80 GB)'), name: 'Wan 2.2 A14B', size: '27B', tag: 'Best Wan', note: 'The best open Wan model, for a cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'Apache-2.0', w: 1280, h: 720, fps: 16 },
-    { id: opt('LTX-2.5', '19B', 'with sound', '960x544 (best, GPU 80 GB, token, licence)'), name: 'LTX-2.5', size: '19B', tag: 'The best, with sound', note: 'Gated: needs a Hugging Face token in your profile. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 960, h: 544, fps: 24, sound: true }
+    { id: opt('LTX-2.5', '19B', 'with sound', '960x544 (best, GPU 80 GB, token, licence)'), name: 'LTX-2.5', size: '19B', tag: 'The best, with sound', note: 'Gated: needs a Hugging Face token in your profile. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 960, h: 544, fps: 24, sound: true },
+    { id: 'MiniMaxAI/MiniMax-H3', other: true, name: 'MiniMax-H3', size: '33B', tag: 'With stereo sound, cloud only', note: 'MiniMax\'s open model: video with stereo sound at 768p. Needs a cloud GPU with 80 GB and about 100 GB of memory. Read its licence first: it may not cover your country.', hw: 'GPU 80 GB, 96 GB RAM', lic: 'MiniMax H3 Community', w: 1344, h: 768, fps: 24, sound: true }
   ];
   var BY = {}; MODELS.forEach(function (m) { BY[m.id] = m; });
   var STYLES = [['Cinematic', 'cinematic, film look, shallow depth of field'], ['Photoreal', 'photorealistic, natural detail'], ['Documentary', 'documentary footage, natural light'],
@@ -321,7 +322,8 @@ function render(ctx) {
   // ---------- run
   function params(seedFrom) {
     var d = dims();
-    var gen = { prompt: prompt(), count: Math.max(1, Math.floor(+st.count || 1)), seconds: +st.seconds || 0, model: st.model, seed: seedFrom != null ? seedFrom : Math.max(0, Math.floor(+st.seed || 0)),
+    var gen = { prompt: prompt(), count: Math.max(1, Math.floor(+st.count || 1)), seconds: +st.seconds || 0,
+      model: BY[st.model].other ? 'Other (Hugging Face id or folder below)' : st.model, model_id: BY[st.model].other ? st.model : '', seed: seedFrom != null ? seedFrom : Math.max(0, Math.floor(+st.seed || 0)),
       steps: +st.steps || 0, guidance: +st.guidance || 0, width: d[0], height: d[1], negative: String(st.negative || ''), quality: st.quality, stream: 'whole videos', accelerator: st.accelerator };
     var out = {}; out[GEN] = gen; return out;
   }
@@ -358,6 +360,7 @@ function render(ctx) {
       if (it.channel === 'download') { s.dl = d; s.last = 'download'; }
       else if (it.channel === 'generate') { s.made = Math.max(s.made, +d.n || 0); s.of = Math.max(s.of, +d.of || 0); s.lastSecs = d.seconds; s.last = 'generate'; }
       else if (it.channel === 'clip') { if (d.part === 0) s.recv = { i: d.i, of: d.of, parts: d.parts, got: 0 }; if (s.recv) s.recv.got = (+d.part || 0) + 1; s.of = Math.max(s.of, +d.of || 0); s.last = 'clip'; }
+      else if (it.channel === 'step') { s.step = d; s.last = 'step'; }
       else if (it.channel === 'studio_status' && d.message) { s.msg = d.message; }
     });
     return s;
@@ -371,7 +374,7 @@ function render(ctx) {
     var failed = !active && ['failed', 'canceled', 'lost'].indexOf(r.status) >= 0;
     var done = !active && r.status === 'succeeded';
     var of = s.of || (lastRun && lastRun.count) || 0;
-    var pct = typeof r.progress === 'number' && r.progress > 0 ? r.progress
+    var pct = s.step && +s.step.percent ? +s.step.percent : typeof r.progress === 'number' && r.progress > 0 ? r.progress
       : s.made ? 5 + 95 * s.made / Math.max(1, of) : s.dl && s.dl.of_gb ? 5 * Math.min(1, s.dl.gb / s.dl.of_gb) : 0;
     if (done) pct = 100;
     var phase, detail;
@@ -380,6 +383,7 @@ function render(ctx) {
     else if (!active) { phase = 'Ready'; detail = ''; }
     else if (s.recv && s.recv.got < s.recv.parts) { phase = 'Sending video ' + s.recv.i + ELL; detail = 'Video ' + s.recv.i + ' of ' + of + ' is made: it is on its way to your videos (' + Math.round(100 * s.recv.got / s.recv.parts) + '%).'; }
     else if (s.made && of && s.made >= of) { phase = 'Finishing' + ELL; detail = 'All ' + of + ' video' + (of > 1 ? 's are' : ' is') + ' made: saving the files.'; }
+    else if (s.step && s.last === 'step') { phase = 'Filming video ' + s.step.video + ' of ' + s.step.of + ELL; detail = 'Step ' + s.step.step + ' of ' + s.step.steps + (s.step.left ? ', about ' + s.step.left + ' left' : '') + (s.made ? '. Watch the finished ones while you wait.' : '.'); }
     else if (s.made && s.made < of) { phase = 'Filming video ' + (s.made + 1) + ' of ' + of + ELL; detail = r.note || ('The last one took ' + Math.round(s.lastSecs || 0) + ' s. Watch the finished ones while you wait.'); }
     else if (s.dl && s.last === 'download') { phase = 'Downloading the model' + ELL; detail = s.dl.gb + ' of ' + s.dl.of_gb + ' GB: only the first time on this worker.'; }
     else if (r.status === 'queued' || r.status === 'waiting' || !r.id) { phase = 'Waiting for a GPU' + ELL; detail = r.note || 'The run starts as soon as a worker with an NVIDIA GPU is free.'; }
