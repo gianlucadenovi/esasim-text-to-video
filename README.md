@@ -117,4 +117,10 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 - [3 · Small to large: the models](blueprints/3-small-to-large-the-models.json) · 10 blocks
 - [4 · Browse the kept videos](blueprints/4-browse-the-kept-videos.json) · 2 blocks
 
-Keys pasted in blocks (secret settings) are not saved here. Datasets, results and the team stay in EsaSim.
+### Assets
+
+The files the project's views draw with (3D models, textures, sounds), in [assets/](assets/):
+
+- [textures/esacode-logo.png](assets/textures/esacode-logo.png) · 25 KB
+
+Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.
