@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Video Studio (ws-video-studio) · version 3 · view, JavaScript: function render(ctx)
+// Video Studio (ws-video-studio) · version 4 · view, JavaScript: function render(ctx)
 // Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -90,7 +90,7 @@ function render(ctx) {
     + 'radial-gradient(44% 26% at 70% 52%,#d68fcf 0%,rgba(214,143,207,0) 75%),'
     + 'linear-gradient(180deg,#4b73ec 0%,#8f86ef 17%,#e2a3d8 34%,#b47fd2 50%,#5a4ea6 66%,#3a64a4 84%,#8c85c4 100%)}'
     + '.vs *{box-sizing:border-box}'
-    + '.vs-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(46%,340px);width:auto;opacity:.14;pointer-events:none;z-index:0;display:none}'
+    + '.vs-logo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:min(34vh,180px);width:auto;opacity:.14;pointer-events:none;z-index:0;display:none}'
     + '.vs-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}'
     + '.vs-top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 16px 0;min-height:58px}'
     + '.vs-gear{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.22);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:transform .25s,background .2s}'
