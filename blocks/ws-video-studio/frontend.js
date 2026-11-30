@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Video Studio (ws-video-studio) · version 6 · view, JavaScript: function render(ctx)
+// Video Studio (ws-video-studio) · version 7 · view, JavaScript: function render(ctx)
 // Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -153,7 +153,7 @@ function render(ctx) {
     + '.vs.dk .vs-glass .vs-chip{background:var(--panel-2,#252632)}.vs.dk .vs-chip:hover,.vs.dk .vs-back:hover{background:var(--panel-2,#252632)}.vs.dk .vs-chip.on,.vs.dk .vs-glass .vs-chip.on{background:linear-gradient(135deg,#5b6cf0,#d070b8);border-color:transparent;color:#fff}'
     + '.vs.dk .vs-m,.vs.dk input[type=number],.vs.dk input[type=text],.vs.dk select{background:var(--panel-2,#252632);border-color:var(--line,#2e2f3a);color:var(--ink,#e7e5ef)}'
     + '.vs.dk .vs-m span{color:var(--ink-3,#8d8a9e)}.vs.dk .vs-m.on{background:rgba(91,108,240,.22);border-color:#8090f5}'
-    + '.vs.dk .vs-seg{background:var(--panel-2,#252632)}.vs.dk .vs-seg button{color:var(--ink-2,#b9b6c8)}.vs.dk .vs-seg button.on{background:var(--panel,#1d1e26);color:var(--ink,#e7e5ef)}'
+    + '.vs.dk .vs-seg{background:var(--panel-2,#252632)}.vs.dk .vs-seg button{color:var(--ink-2,#b9b6c8)}.vs.dk .vs-seg button.on{background:linear-gradient(135deg,#5b6cf0,#d070b8);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}.vs.dk .vs-seg button.on small{color:rgba(255,255,255,.85)}'
     + '.vs.dk .vs-tag{background:rgba(140,120,240,.22);color:#cdc4ff}.vs.dk .vs-ev{color:var(--ink-2,#b9b6c8)}.vs.dk .vs-read{background:var(--panel-2,#252632);color:var(--ink-2,#b9b6c8)}.vs.dk .vs-read b{color:#c4b8ff}'
     + '.vs.dk .vs-dh{border-bottom-color:var(--line,#2e2f3a)}.vs.dk .vs-msg{background:var(--panel,#1d1e26);color:#ff9fb0}.vs.dk .vs-prog{background:rgba(255,255,255,.12)}'
     + '.vs.dk [data-o="pct"]{color:var(--ink,#e7e5ef)!important}'

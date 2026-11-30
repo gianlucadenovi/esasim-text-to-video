@@ -14,14 +14,14 @@
         {
             "name": "1 · One prompt, several videos",
             "file": "blueprints/1-one-prompt-several-videos.json",
-            "published_version": 10,
+            "published_version": 11,
             "nodes": 3
         }
     ],
     "blocks": [
         {
             "id": "ws-video-studio",
-            "version": 6,
+            "version": 7,
             "name": "Video Studio"
         },
         {
