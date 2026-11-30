@@ -5,20 +5,41 @@
     },
     "name": "1 · One prompt, several videos",
     "description": "Wan 2.1 (1.3B) turns one prompt into 4 videos of 5 seconds (seeds 1 to 4), each streamed live and played whole as it is made; keep or remove them, then save the kept ones.",
-    "published_version": 5,
-    "updated": "2026-11-26 07:35:21",
+    "published_version": 6,
+    "updated": "2026-11-30 17:25:03",
     "graph": {
         "nodes": [
             {
+                "id": "studio",
+                "type": "ws-video-studio",
+                "x": 40,
+                "y": -600,
+                "params": {
+                    "gen_node": "gen"
+                },
+                "title": "START HERE · Video Studio"
+            },
+            {
+                "id": "gallery",
+                "type": "ws-your-videos-watch-keep-delete",
+                "x": 40,
+                "y": 40,
+                "params": {
+                    "size": "medium",
+                    "volume": 80
+                },
+                "title": "2 · Your videos"
+            },
+            {
                 "id": "gen",
                 "type": "text-to-video",
-                "x": 0,
-                "y": 97,
+                "x": -560,
+                "y": -200,
                 "params": {
-                    "prompt": "make Hoppeneimer say \"Physical AI\" in his famous black and white video about the nuclear bomb.",
-                    "count": 1,
+                    "prompt": "A red fox trots through fresh snow in a birch forest at dawn, its breath steaming in the cold air, cinematic, film look, shallow depth of field",
+                    "count": 2,
                     "seconds": 0,
-                    "model": "Wan 2.2 TI2V · 5B · 720p (default, GPU 24 GB)",
+                    "model": "Wan 2.1 · 1.3B · 480p (small, GPU 8 GB)",
                     "model_id": "",
                     "negative": "",
                     "seed": 1,
@@ -31,122 +52,58 @@
                     "accelerator": "auto",
                     "token": ""
                 },
-                "title": "Text to video (LTX-Video, the fastest)"
-            },
-            {
-                "id": "review",
-                "type": "video-review",
-                "x": 560,
-                "y": -59,
-                "params": {
-                    "size": "medium",
-                    "preview": "under the pointer"
-                },
-                "title": "The videos: watch, keep, remove"
-            },
-            {
-                "id": "times",
-                "type": "chart",
-                "x": 560,
-                "y": 133,
-                "params": {
-                    "kind": "bars",
-                    "x": "n",
-                    "y": "made_in_s",
-                    "title": "Seconds to make each video (the first one includes the warm-up)"
-                },
-                "title": "Seconds per video"
-            },
-            {
-                "id": "table",
-                "type": "table-view",
-                "x": 560,
-                "y": 366,
-                "params": {
-                    "rows": 50
-                },
-                "title": "Prompts, seeds and times"
+                "title": "1 · Text to video"
             }
         ],
         "edges": [
             {
-                "id": "gen.telemetry>review.videos",
+                "id": "gen.telemetry>studio.status",
                 "from": {
                     "node": "gen",
                     "port": "telemetry"
                 },
                 "to": {
-                    "node": "review",
-                    "port": "videos"
+                    "node": "studio",
+                    "port": "status"
                 }
             },
             {
-                "id": "gen.videos>review.videos",
+                "id": "gen.telemetry>gallery.live",
+                "from": {
+                    "node": "gen",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "gallery",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "gen.videos>gallery.videos",
                 "from": {
                     "node": "gen",
                     "port": "videos"
                 },
                 "to": {
-                    "node": "review",
+                    "node": "gallery",
                     "port": "videos"
                 }
             },
             {
-                "id": "gen.table>review.videos",
-                "from": {
-                    "node": "gen",
-                    "port": "table"
-                },
-                "to": {
-                    "node": "review",
-                    "port": "videos"
-                }
-            },
-            {
-                "id": "gen.table>times.data",
-                "from": {
-                    "node": "gen",
-                    "port": "table"
-                },
-                "to": {
-                    "node": "times",
-                    "port": "data"
-                }
-            },
-            {
-                "id": "gen.table>table.data",
+                "id": "gen.table>gallery.table",
                 "from": {
                     "node": "gen",
                     "port": "table"
                 },
                 "to": {
-                    "node": "table",
-                    "port": "data"
+                    "node": "gallery",
+                    "port": "table"
                 }
             }
         ],
         "notes": [],
         "dash": {
-            "items": {
-                "review": {
-                    "x": 0,
-                    "y": 0,
-                    "w": 12,
-                    "h": 17
-                },
-                "times": {
-                    "x": 0,
-                    "y": 17,
-                    "w": 6,
-                    "h": 7
-                },
-                "table": {
-                    "x": 6,
-                    "y": 17,
-                    "w": 6,
-                    "h": 7
-                }
-            }
+            "items": []
         }
     }
 }

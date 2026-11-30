@@ -1,0 +1,40 @@
+{
+    "id": "ws-video-studio",
+    "version": "1",
+    "name": "Video Studio",
+    "category": "Visualizers",
+    "icon": "video",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings",
+    "help": "Wire the Live telemetry of the Text to video block (node id gen) into Live progress. Step 1: the scene, with example ideas. Step 2: styles, a camera move and a light, added to your words (the line under them shows what the model reads). Step 3: the length, how many videos (one seed each) and the format: landscape, portrait or square, sized for the model. The gear opens the model, Run on, file size, first seed, steps, guidance and what to avoid. Make the videos starts a run with these settings for that run only; the run screen shows the download, each video being filmed and sent. After a run: Change the look, New takes (the next seeds: new videos of the same idea) or Something else. The view stays as it is when a run starts. The EsaSim logo comes from the project's assets (textures/esacode-logo.png).",
+    "inputs": [
+        {
+            "id": "status",
+            "label": "Live progress",
+            "type": "telemetry",
+            "many": true,
+            "optional": true
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "gen_node",
+            "label": "Text to video node id",
+            "type": "text",
+            "default": "gen"
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "permissions": [
+        "run"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

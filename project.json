@@ -14,8 +14,8 @@
         {
             "name": "1 · One prompt, several videos",
             "file": "blueprints/1-one-prompt-several-videos.json",
-            "published_version": 5,
-            "nodes": 4
+            "published_version": 6,
+            "nodes": 3
         },
         {
             "name": "2 · A list of prompts",
@@ -36,5 +36,16 @@
             "nodes": 2
         }
     ],
-    "blocks": []
+    "blocks": [
+        {
+            "id": "ws-video-studio",
+            "version": 1,
+            "name": "Video Studio"
+        },
+        {
+            "id": "ws-your-videos-watch-keep-delete",
+            "version": 1,
+            "name": "Your videos · watch, keep, delete"
+        }
+    ]
 }
