@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Your videos · watch, keep, delete (ws-your-videos-watch-keep-delete) · version 4 · view, JavaScript: function render(ctx)
+// Your videos · watch, keep, delete (ws-your-videos-watch-keep-delete) · version 5 · view, JavaScript: function render(ctx)
 // Every video made while the page is open, newest first: each arrives whole as soon as it is made and stays across runs; play under the pointer, watch large, download, details, trash with Undo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -102,6 +102,20 @@ function render(ctx) {
   var items = {}, order = [], cards = {}, rowsBy = {}, csvRead = {}, fed = { run: null, n: 0, id: null }, gen = { made: 0, of: 0, dl: null };
   function runId() { return String((ctx.run && ctx.run.id) || 'files'); }
   function base(n) { return String(n || '').split('/').pop(); }
+  // When a run starts, the view keeps the previous run's data until the new run sends some: that data is not the new run's.
+  var stale = { run: null, sig: null, files: {} };
+  function sigOf(stream) { var s = stream && stream[0]; return s ? String(s.id) + '|' + s.channel + '|' + JSON.stringify(s.data || '').slice(0, 160) : ''; }
+  function checkStale() {
+    var run = runId(), stream = ((ctx.input('live') || {}).stream || []);
+    if (stale.run === null) { stale.run = run; return; }
+    if (run !== stale.run) {
+      stale.run = run; stale.sig = sigOf(stream) || null; stale.files = {};
+      ['videos', 'table'].forEach(function (k) { ((ctx.input(k) || {}).files || []).forEach(function (f) { stale.files[f.id || f.name] = 1; }); });
+    }
+    if (stale.sig && sigOf(stream) !== stale.sig) stale.sig = null;
+  }
+  function freshStream() { return stale.sig ? [] : ((ctx.input('live') || {}).stream || []); }
+  function freshFiles(port) { return ((ctx.input(port) || {}).files || []).filter(function (f) { return !stale.files[f.id || f.name]; }); }
   function item(run, file) {
     var k = run + '|' + file;
     if (!items[k]) {
@@ -112,7 +126,7 @@ function render(ctx) {
     return items[k];
   }
   function readStream() {
-    var run = runId(), stream = ((ctx.input('live') || {}).stream || []);
+    var run = runId(), stream = freshStream();
     if (fed.run !== run) { fed = { run: run, n: 0, id: null }; gen = { made: 0, of: 0, dl: null }; }
     var from = fed.n && stream.length >= fed.n && stream[fed.n - 1] && stream[fed.n - 1].id === fed.id && fed.id != null ? fed.n : 0;
     if (!from) gen = { made: 0, of: 0, dl: null };
@@ -142,7 +156,7 @@ function render(ctx) {
   function setBlob(it, blob) { it.blob = blob; it.pieces = null; it.url = URL.createObjectURL(blob); it.bytes = it.bytes || blob.size; }
   function readFiles() {
     var run = runId();
-    ((ctx.input('videos') || {}).files || []).forEach(function (f) {
+    freshFiles('videos').forEach(function (f) {
       if (!/\.(mp4|webm|mov|m4v)$/i.test(f.name)) return;
       var it = item(run, base(f.name));
       it.size = f.size;
@@ -150,7 +164,7 @@ function render(ctx) {
       it.fetching = true;                                           // a copy in the browser, so it stays after this run
       ctx.files.buffer(f).then(function (buf) { if (!it.blob) setBlob(it, new Blob([buf], { type: 'video/mp4' })); it.fetching = false; layout(); }, function () { it.fetching = false; it.failed = true; layout(); });
     });
-    ((ctx.input('table') || {}).files || []).forEach(function (f) {
+    freshFiles('table').forEach(function (f) {
       if (!/\.csv$/i.test(f.name)) return;
       var k = f.id || f.name; if (csvRead[k]) return; csvRead[k] = 1;
       ctx.files.text(f).then(function (t) { ctx.parseCsv(t).forEach(function (r) { if (r.file) rowsBy[run + '|' + base(r.file)] = r; }); layout(); }, function () {});
@@ -245,7 +259,7 @@ function render(ctx) {
     $('.vg-all').disabled = !ready;
     if (lbList.length && cur >= 0) lbInfo();
   }
-  function load() { theme(); readStream(); readFiles(); layout(); }
+  function load() { theme(); checkStale(); readStream(); readFiles(); layout(); }
 
   // ---------------------------------------------------------------- delete, download, save all
   var undoT = 0;

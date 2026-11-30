@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Video Studio (ws-video-studio) · version 5 · view, JavaScript: function render(ctx)
+// Video Studio (ws-video-studio) · version 6 · view, JavaScript: function render(ctx)
 // Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -353,9 +353,19 @@ function render(ctx) {
 
   // live state of the run, from the Text to video block's telemetry: download, generate, clip
   var events = [], seen = {}, runShown = null;
+  // When a run starts, the view keeps the previous run's data until the new run sends some: that data is not the new run's.
+  var stale = { run: null, sig: null };
+  function sigOf(stream) { var s = stream && stream[0]; return s ? String(s.id) + '|' + s.channel + '|' + JSON.stringify(s.data || '').slice(0, 160) : ''; }
+  function freshStatus() {
+    var run = String((ctx.run && ctx.run.id) || ''), stream = ((ctx.input('status') || {}).stream || []);
+    if (stale.run === null) stale.run = run;
+    else if (run !== stale.run) { stale.run = run; stale.sig = sigOf(stream) || null; }
+    if (stale.sig && sigOf(stream) !== stale.sig) stale.sig = null;
+    return stale.sig ? [] : stream;
+  }
   function live() {
     var s = { dl: null, made: 0, of: 0, recv: null, last: null };
-    ((ctx.input('status') || {}).stream || []).forEach(function (it) {
+    freshStatus().forEach(function (it) {
       var d = it.data || {};
       if (it.channel === 'download') { s.dl = d; s.last = 'download'; }
       else if (it.channel === 'generate') { s.made = Math.max(s.made, +d.n || 0); s.of = Math.max(s.of, +d.of || 0); s.lastSecs = d.seconds; s.last = 'generate'; }

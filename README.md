@@ -128,12 +128,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [1 · One prompt, several videos](blueprints/1-one-prompt-several-videos.json) · 3 blocks · version 9
+- [1 · One prompt, several videos](blueprints/1-one-prompt-several-videos.json) · 3 blocks · version 10
 
 ### Workspace blocks it uses
 
-- [Video Studio](blocks/ws-video-studio) · version 5
-- [Your videos · watch, keep, delete](blocks/ws-your-videos-watch-keep-delete) · version 4
+- [Video Studio](blocks/ws-video-studio) · version 6
+- [Your videos · watch, keep, delete](blocks/ws-your-videos-watch-keep-delete) · version 5
 
 ### Assets
 
