@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Video Studio (ws-video-studio) · version 7 · view, JavaScript: function render(ctx)
+// Video Studio (ws-video-studio) · version 8 · view, JavaScript: function render(ctx)
 // Three steps to short videos: what happens, the look (style, camera, light), the cut (length, format, how many); a gear for the model and GPU; Make starts a run and follows it with wavy rings
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -26,14 +26,14 @@ function render(ctx) {
   // ---------- catalogues
   function opt(a, b, c, d) { return [a, b, c, d].filter(function (x) { return x; }).join(' ' + DOT + ' '); }
   var MODELS = [
-    { id: opt('Wan 2.1', '1.3B', '480p (small, GPU 8 GB)'), name: 'Wan 2.1', size: '1.3B', tag: 'Small and quick', note: 'Runs whole on an 8 GB GPU: the quickest way to try an idea.', hw: 'GPU 8 GB', lic: 'Apache-2.0', w: 832, h: 480, fps: 16 },
-    { id: opt('Kandinsky 5.0 Video Lite', '2B', '16 steps, 5 or 10 s (GPU 12 GB)'), name: 'Kandinsky 5.0 Lite', size: '2B', tag: 'Fast, 16 steps', note: 'Distilled: few steps, 5 or 10 seconds.', hw: 'GPU 12 GB (8 GB slowly)', lic: 'MIT', w: 768, h: 512, fps: 24 },
-    { id: opt('Wan 2.2 TI2V', '5B', '720p (default, GPU 24 GB)'), name: 'Wan 2.2 TI2V', size: '5B', tag: 'Sharp 720p', note: 'Detailed 720p video; on an 8 GB GPU a video takes the best part of an hour.', hw: 'GPU 24 GB (8 GB very slowly)', lic: 'Apache-2.0', w: 1280, h: 704, fps: 24 },
-    { id: opt('HunyuanVideo 1.5', '8.3B', '480p (GPU 14 GB, licence)'), name: 'HunyuanVideo 1.5', size: '8.3B', tag: 'Rich motion', note: 'Tencent Hunyuan Community licence: not for the EU, the UK or South Korea.', hw: 'GPU 14 GB and more', lic: 'Tencent Hunyuan Community', w: 848, h: 480, fps: 24 },
-    { id: opt('LTX-2.3', '19B', 'with sound', '768x512 (GPU 80 GB, licence)'), name: 'LTX-2.3', size: '19B', tag: 'With sound', note: 'Makes the sound too. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 768, h: 512, fps: 24, sound: true },
-    { id: opt('Wan 2.2 T2V', 'A14B', '720p (GPU 80 GB)'), name: 'Wan 2.2 A14B', size: '27B', tag: 'Best Wan', note: 'The best open Wan model, for a cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'Apache-2.0', w: 1280, h: 720, fps: 16 },
-    { id: opt('LTX-2.5', '19B', 'with sound', '960x544 (best, GPU 80 GB, token, licence)'), name: 'LTX-2.5', size: '19B', tag: 'The best, with sound', note: 'Gated: needs a Hugging Face token in your profile. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 960, h: 544, fps: 24, sound: true },
-    { id: 'MiniMaxAI/MiniMax-H3', other: true, name: 'MiniMax-H3', size: '33B', tag: 'With stereo sound, cloud only', note: 'MiniMax\'s open model: video with stereo sound at 768p. Needs a cloud GPU with 80 GB and about 100 GB of memory. Read its licence first: it may not cover your country.', hw: 'GPU 80 GB, 96 GB RAM', lic: 'MiniMax H3 Community', w: 1344, h: 768, fps: 24, sound: true }
+    { id: opt('Wan 2.1', '1.3B', '480p (small, GPU 8 GB)'), name: 'Wan 2.1', size: '1.3B', tag: 'Small and quick', note: 'Runs whole on an 8 GB GPU: the quickest way to try an idea.', hw: 'GPU 8 GB', lic: 'Apache-2.0', w: 832, h: 480, fps: 16, parts: [[1.42, 0.97], [5.68, 0.98]], rest: 0.13 },
+    { id: opt('Kandinsky 5.0 Video Lite', '2B', '16 steps, 5 or 10 s (GPU 12 GB)'), name: 'Kandinsky 5.0 Lite', size: '2B', tag: 'Fast, 16 steps', note: 'Distilled: few steps, 5 or 10 seconds.', hw: 'GPU 12 GB (8 GB slowly)', lic: 'MIT', w: 768, h: 512, fps: 24, parts: [[2.0, 0.97], [8.3, 0.97], [0.123, 0.97]], rest: 0.25 },
+    { id: opt('Wan 2.2 TI2V', '5B', '720p (default, GPU 24 GB)'), name: 'Wan 2.2 TI2V', size: '5B', tag: 'Sharp 720p', note: 'Detailed 720p video; on an 8 GB GPU a video takes the best part of an hour.', hw: 'GPU 24 GB (8 GB very slowly)', lic: 'Apache-2.0', w: 1280, h: 704, fps: 24, parts: [[5.0, 0.97], [5.68, 0.98]], rest: 0.7 },
+    { id: opt('HunyuanVideo 1.5', '8.3B', '480p (GPU 14 GB, licence)'), name: 'HunyuanVideo 1.5', size: '8.3B', tag: 'Rich motion', note: 'Tencent Hunyuan Community licence: not for the EU, the UK or South Korea.', hw: 'GPU 14 GB and more', lic: 'Tencent Hunyuan Community', w: 848, h: 480, fps: 24, parts: [[8.3, 0.97], [8.3, 0.97], [0.22, 0.97]], rest: 0.3 },
+    { id: opt('LTX-2.3', '19B', 'with sound', '768x512 (GPU 80 GB, licence)'), name: 'LTX-2.3', size: '19B', tag: 'With sound', note: 'Makes the sound too. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 768, h: 512, fps: 24, sound: true, parts: [[19, 0.98], [12.2, 0.97]], rest: 1.0 },
+    { id: opt('Wan 2.2 T2V', 'A14B', '720p (GPU 80 GB)'), name: 'Wan 2.2 A14B', size: '27B', tag: 'Best Wan', note: 'The best open Wan model, for a cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'Apache-2.0', w: 1280, h: 720, fps: 16, parts: [[14, 0.98], [14, 0.98], [5.68, 0.98]], rest: 0.13 },
+    { id: opt('LTX-2.5', '19B', 'with sound', '960x544 (best, GPU 80 GB, token, licence)'), name: 'LTX-2.5', size: '19B', tag: 'The best, with sound', note: 'Gated: needs a Hugging Face token in your profile. A cloud GPU with 80 GB.', hw: 'GPU 80 GB', lic: 'LTX-2 Community', w: 960, h: 544, fps: 24, sound: true, parts: [[19, 0.98], [12.2, 0.97]], rest: 1.0 },
+    { id: 'MiniMaxAI/MiniMax-H3', other: true, name: 'MiniMax-H3', size: '33B', tag: 'With stereo sound, cloud only', note: 'MiniMax\'s open model: video with stereo sound at 768p. Needs a cloud GPU with 80 GB and about 100 GB of memory. Read its licence first: it may not cover your country.', hw: 'GPU 80 GB, 96 GB RAM', lic: 'MiniMax H3 Community', w: 1344, h: 768, fps: 24, sound: true, parts: [[30, 0.98], [3, 0.97]], rest: 1.0 }
   ];
   var BY = {}; MODELS.forEach(function (m) { BY[m.id] = m; });
   var STYLES = [['Cinematic', 'cinematic, film look, shallow depth of field'], ['Photoreal', 'photorealistic, natural detail'], ['Documentary', 'documentary footage, natural light'],
@@ -60,14 +60,28 @@ function render(ctx) {
   var COUNTS = [1, 2, 3, 4, 6, 8];
   var ACCS = [['auto', 'Auto'], ['NVIDIA GPU', 'NVIDIA GPU'], ['CPU (hours per video)', 'CPU']];
   var QUALS = [['small (opens in the dashboard)', 'Small files'], ['high (larger files)', 'High quality']];
+  // quantization: the values the Text to video block takes, and the size of the model at each (estimates: the run's log
+  // gives the measured sizes). A model part: [billions of parameters, share of them in Linear layers (what is quantized)].
+  var QV = { original: "Original (the model's own precision)", dyn8: '8-bit dynamic (weights and activations)', w8: '8-bit weights', w4: '4-bit weights (NVIDIA GPU)' };
+  var QUANTS = [['original', 'Original'], ['dyn8', '8-bit dynamic'], ['w8', '8-bit weights'], ['w4', '4-bit weights']];
+  function qsize(m, mode, bytes) {
+    var gb = (m.rest || 0) * bytes;
+    (m.parts || []).forEach(function (p) {
+      var lin = p[0] * p[1];
+      gb += mode === 'original' ? p[0] * bytes : (mode === 'w4' ? lin * 0.56 : lin * 1.03) + (p[0] - lin) * bytes;
+    });
+    return gb;
+  }
+  function gbs(x) { return (x < 1 ? Math.round(x * 100) / 100 : Math.round(x * 10) / 10) + ' GB'; }
 
   // ---------- state
   var defaults = { text: '', model: MODELS[0].id, styles: ['Cinematic'], camera: 'Any', light: 'Any', seconds: 0, format: 'Landscape', count: 2,
-    seed: 1, steps: 0, guidance: 0, negative: '', accelerator: 'auto', quality: QUALS[0][0] };
+    seed: 1, steps: 0, guidance: 0, negative: '', accelerator: 'auto', quality: QUALS[0][0], quant: 'original' };
   var saved = (ctx.state && ctx.state.settings) || {};
   var st = Object.assign({}, defaults, saved);
   if (!BY[st.model]) st.model = MODELS[0].id;
   if (!Array.isArray(st.styles)) st.styles = [];
+  if (!QV[st.quant]) st.quant = 'original';
   var page = (ctx.state && ctx.state.page) || 1, gear = false, busy = false, lastRun = (ctx.state && ctx.state.lastRun) || null;
   function persist(sync) { if (ctx.saveState) ctx.saveState({ settings: st, page: page, lastRun: lastRun }, !!sync); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -126,6 +140,7 @@ function render(ctx) {
     + '.vs-f{display:flex;flex-direction:column;gap:6px}.vs-f>span{font-size:11.5px;font-weight:700;color:#5d5885}'
     + '.vs input[type=number],.vs input[type=text],.vs select{padding:8px 10px;border-radius:10px;border:1px solid #dcd8f0;background:#fff;color:#1d1940;font:inherit}'
     + '.vs-hint{font-size:12px;color:#5d5885}'
+    + '.vs-qseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.vs-qseg button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7px 6px}.vs-qseg button small{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:1px}'
     + '.vs-read{font-size:12.5px;color:#3a3566;background:#f3f1fc;border-radius:10px;padding:8px 12px;line-height:1.45}.vs-read b{color:#4a3fb8}'
     + '.vs-hint-w{font-size:12.5px;color:#221d45;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:999px;padding:6px 14px;align-self:flex-start}'
     + '.vs-nav{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}'
@@ -202,6 +217,7 @@ function render(ctx) {
     + '<div class="vs-veil" data-o="veil"></div><aside class="vs-drawer" data-o="drawer"><div class="vs-dh">' + GEAR + 'Settings</div><div class="vs-db">'
     + '<div class="vs-f"><span>Model</span><div style="display:flex;flex-direction:column;gap:8px" data-o="models"></div></div>'
     + '<div class="vs-f"><span>Run on</span><div class="vs-seg" data-o="acc"></div><div class="vs-hint">Auto and NVIDIA GPU wait for a worker with an NVIDIA GPU. CPU only for a test: a video takes hours.</div></div>'
+    + '<div class="vs-f"><span>Quantization</span><div class="vs-seg vs-qseg" data-o="quant"></div><div class="vs-read" data-o="qinfo"></div></div>'
     + '<div class="vs-f"><span>Files</span><div class="vs-seg" data-o="qual"></div><div class="vs-hint">Small files open in the dashboard; high quality files stay on the worker and are fetched when opened.</div></div>'
     + '<div class="vs-row"><div class="vs-f"><span>First seed (0 = random)</span><input type="number" min="0" max="2147483647" step="1" data-o="seed" style="width:150px"></div>'
     + '<div class="vs-f"><span>Steps (0 = model\'s)</span><input type="number" min="0" max="100" step="1" data-o="steps" style="width:110px"></div>'
@@ -231,17 +247,33 @@ function render(ctx) {
   function header() {
     var m = BY[st.model];
     o('mname').querySelector('b').textContent = m.name + ' ' + DOT + ' ' + m.size;
-    o('mname').querySelector('span').textContent = [m.tag, pick(ACCS, st.accelerator)[1] === 'Auto' ? 'GPU' : pick(ACCS, st.accelerator)[1], m.lic].join(' ' + DOT + ' ');
+    o('mname').querySelector('span').textContent = [m.tag, pick(ACCS, st.accelerator)[1] === 'Auto' ? 'GPU' : pick(ACCS, st.accelerator)[1]].concat(st.quant !== 'original' ? [pick(QUANTS, st.quant)[1]] : []).concat([m.lic]).join(' ' + DOT + ' ');
   }
   function seg(host, list, val, onpick) {
     host.innerHTML = list.map(function (x, i) { return '<button type="button" data-i="' + i + '" class="' + (String(x[0]) === String(val) ? 'on' : '') + '">' + esc(x[1]) + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</button>'; }).join('');
     Array.prototype.forEach.call(host.querySelectorAll('button'), function (b) { b.onclick = function () { onpick(list[+b.getAttribute('data-i')][0]); }; });
   }
+  function drawQuant() {                             // the stored format, the size at each setting, and whether it is worth it
+    var m = BY[st.model], cpu = st.accelerator.indexOf('CPU') === 0, b = cpu ? 4 : 2;
+    seg(o('quant'), QUANTS.map(function (q) {
+      return [q[0], q[1], q[0] === 'w4' && cpu ? 'GPU only' : (q[0] === 'original' ? '' : U(8776) + ' ') + gbs(qsize(m, q[0], b))];
+    }), st.quant, function (v) { st.quant = v; persist(); drawGear(); header(); });
+    var fit = function (mode) { return Math.ceil(qsize(m, mode, 2) + 3); };   // whole on a GPU: the weights and about 3 GB to make the video
+    var t = '<b>' + esc(m.name) + '</b> runs in <b>BF16</b>: ' + gbs(qsize(m, 'original', 2)) + ' of weights, most of them in the transformer and the text encoder. ';
+    t += cpu ? 'On a CPU it runs in FP32: ' + gbs(qsize(m, 'original', 4)) + ' of memory, about ' + gbs(qsize(m, 'w8', 4)) + ' with 8-bit. '
+      : 'Whole on the GPU it needs about <b>' + fit('original') + ' GB</b>: about ' + fit('w8') + ' GB with 8-bit, ' + fit('w4') + ' GB with 4-bit. ';
+    if (!cpu) t += fit('original') <= 8 ? 'It fits an 8 GB GPU such as the RTX 3070 as it is: keep Original.'
+      : fit('w4') <= 8 ? 'On an 8 GB GPU such as the RTX 3070 it is offloaded to the computer\'s memory as it is; with ' + (fit('w8') <= 8 ? '8-bit' : '4-bit') + ' it stays whole on the GPU, usually faster: worth trying.'
+      : 'On an 8 GB GPU it is offloaded in any case; quantizing keeps it whole on GPUs of ' + fit('w4') + ' to ' + (fit('original') - 1) + ' GB.';
+    t += ' The video decoder stays as it is; quality drops a little with 8-bit, more with 4-bit.';
+    o('qinfo').innerHTML = t;
+  }
   function drawGear() {
-    o('models').innerHTML = MODELS.map(function (m, i) { return '<button type="button" class="vs-m' + (m.id === st.model ? ' on' : '') + '" data-m="' + i + '"><b>' + esc(m.name + ' ' + DOT + ' ' + m.size + ' ' + DOT + ' ' + m.tag) + '</b><span>' + esc(m.note) + '</span><span>' + esc(m.w + TIMES + m.h + ', ' + m.fps + ' fps ' + DOT + ' ' + m.hw + ' ' + DOT + ' ' + m.lic) + '</span></button>'; }).join('');
+    o('models').innerHTML = MODELS.map(function (m, i) { return '<button type="button" class="vs-m' + (m.id === st.model ? ' on' : '') + '" data-m="' + i + '"><b>' + esc(m.name + ' ' + DOT + ' ' + m.size + ' ' + DOT + ' ' + m.tag) + '</b><span>' + esc(m.note) + '</span><span>' + esc(m.w + TIMES + m.h + ', ' + m.fps + ' fps ' + DOT + ' BF16 ' + gbs(qsize(m, 'original', 2)) + ' ' + DOT + ' ' + m.hw + ' ' + DOT + ' ' + m.lic) + '</span></button>'; }).join('');
     all('[data-m]').forEach(function (b) { b.onclick = function () { st.model = MODELS[+b.getAttribute('data-m')].id; persist(); drawGear(); header(); drawCut(); }; });
-    seg(o('acc'), ACCS, st.accelerator, function (v) { st.accelerator = v; persist(); drawGear(); header(); });
+    seg(o('acc'), ACCS, st.accelerator, function (v) { st.accelerator = v; if (v.indexOf('CPU') === 0 && st.quant === 'w4') st.quant = 'w8'; persist(); drawGear(); header(); });
     seg(o('qual'), QUALS, st.quality, function (v) { st.quality = v; persist(); drawGear(); });
+    drawQuant();
     o('seed').value = st.seed; o('steps').value = st.steps; o('guid').value = st.guidance; o('neg').value = st.negative;
   }
   o('seed').addEventListener('input', function () { st.seed = Math.max(0, Math.floor(+o('seed').value || 0)); persist(); });
@@ -324,7 +356,7 @@ function render(ctx) {
     var d = dims();
     var gen = { prompt: prompt(), count: Math.max(1, Math.floor(+st.count || 1)), seconds: +st.seconds || 0,
       model: BY[st.model].other ? 'Other (Hugging Face id or folder below)' : st.model, model_id: BY[st.model].other ? st.model : '', seed: seedFrom != null ? seedFrom : Math.max(0, Math.floor(+st.seed || 0)),
-      steps: +st.steps || 0, guidance: +st.guidance || 0, width: d[0], height: d[1], negative: String(st.negative || ''), quality: st.quality, stream: 'whole videos', accelerator: st.accelerator };
+      steps: +st.steps || 0, guidance: +st.guidance || 0, width: d[0], height: d[1], negative: String(st.negative || ''), quality: st.quality, stream: 'whole videos', accelerator: st.accelerator, quant: QV[st.quant] };
     var out = {}; out[GEN] = gen; return out;
   }
   function say(t) { o('msg').textContent = t; o('msg').style.display = t ? '' : 'none'; }
@@ -334,7 +366,7 @@ function render(ctx) {
     if (!String(st.text || '').trim()) { show(1); return; }
     say(''); busy = true;
     var p = params(seedFrom);
-    lastRun = { model: BY[st.model].name, count: p[GEN].count, seconds: st.seconds || 5, format: st.format, seed: p[GEN].seed };
+    lastRun = { model: BY[st.model].name + (st.quant !== 'original' ? ' ' + DOT + ' ' + pick(QUANTS, st.quant)[1] : ''), count: p[GEN].count, seconds: st.seconds || 5, format: st.format, seed: p[GEN].seed };
     persist(true); show('run'); events = []; seen = {};
     ctx.run({ params: p }).then(function () { busy = false; refresh(); }, function (e) { busy = false; say(e && e.message ? e.message : 'Could not start the run.'); show(3); });
   }
