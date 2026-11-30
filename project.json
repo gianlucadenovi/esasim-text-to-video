@@ -16,24 +16,6 @@
             "file": "blueprints/1-one-prompt-several-videos.json",
             "published_version": 9,
             "nodes": 3
-        },
-        {
-            "name": "2 · A list of prompts",
-            "file": "blueprints/2-a-list-of-prompts.json",
-            "published_version": 0,
-            "nodes": 4
-        },
-        {
-            "name": "3 · Small to large: the models",
-            "file": "blueprints/3-small-to-large-the-models.json",
-            "published_version": 0,
-            "nodes": 10
-        },
-        {
-            "name": "4 · Browse the kept videos",
-            "file": "blueprints/4-browse-the-kept-videos.json",
-            "published_version": 0,
-            "nodes": 2
         }
     ],
     "blocks": [
